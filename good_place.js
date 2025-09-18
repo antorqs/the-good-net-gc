@@ -1,4 +1,8 @@
+
 import { replacements } from './replacements.js';
+
+// Cross-browser extension API
+const ext = typeof browser !== 'undefined' ? browser : chrome;
 
 function replaceBadWords(node) {
     let text = node.nodeValue;
@@ -14,12 +18,22 @@ function replaceBadWords(node) {
 }
 
 function runWordReplacementIfEnabled() {
-    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync) {
-        chrome.storage.sync.get(['enableReplacements'], (settings) => {
-            if (settings.enableReplacements !== false) {
-                replaceTextInDocument();
-            }
-        });
+    if (ext && ext.storage && ext.storage.sync) {
+        // Use Promise if available (browser), fallback to callback (chrome)
+        const getSettings = ext.storage.sync.get(['enableReplacements']);
+        if (getSettings && typeof getSettings.then === 'function') {
+            getSettings.then((settings) => {
+                if (settings.enableReplacements !== false) {
+                    replaceTextInDocument();
+                }
+            });
+        } else {
+            ext.storage.sync.get(['enableReplacements'], (settings) => {
+                if (settings.enableReplacements !== false) {
+                    replaceTextInDocument();
+                }
+            });
+        }
     } else {
         replaceTextInDocument();
     }
@@ -36,7 +50,7 @@ function replaceTextInDocument() {
 function insertImage(targetDiv, imagePaths) {
     const randomIndex = Math.floor(Math.random() * imagePaths.length);
     const img = document.createElement('img');
-    img.src = chrome.runtime.getURL(imagePaths[randomIndex]);
+    img.src = ext.runtime.getURL(imagePaths[randomIndex]);
     img.alt = 'Janet from The Good Place';
     img.style.maxWidth = '300px';
     img.style.display = 'block';
@@ -46,7 +60,7 @@ function insertImage(targetDiv, imagePaths) {
 }
 
 function playSoundOnInteraction(element, soundPath) {
-    const audio = new Audio(chrome.runtime.getURL(soundPath));
+    const audio = new Audio(ext.runtime.getURL(soundPath));
     let soundPlayed = false;
     let userClicked = false;
 
@@ -72,7 +86,8 @@ function playSoundOnInteraction(element, soundPath) {
 }
 
 function janetGoogle() {
-    chrome.storage.sync.get(['enableAskJanet', 'enableJanetVoice'], (settings) => {
+    const getSettings = ext.storage.sync.get(['enableAskJanet', 'enableJanetVoice']);
+    const handleSettings = (settings) => {
         const enableAskJanet = settings.enableAskJanet !== false;
         const enableJanetVoice = settings.enableJanetVoice !== false;
 
@@ -99,7 +114,12 @@ function janetGoogle() {
             waitForTargetDiv();
             replaceGoogleLogos();
         }
-    });
+    };
+    if (getSettings && typeof getSettings.then === 'function') {
+        getSettings.then(handleSettings);
+    } else {
+        ext.storage.sync.get(['enableAskJanet', 'enableJanetVoice'], handleSettings);
+    }
 }
 
 function retryUntilFound(selector, callback, maxRetries = 10, intervalMs = 500) {
@@ -160,20 +180,26 @@ function replaceLogo(selector, config) {
 }
 
 function setGoogleBackground() {
-    chrome.storage.sync.get(['enableAskJanet'], (settings) => {
+    const getSettings = ext.storage.sync.get(['enableAskJanet']);
+    const handleSettings = (settings) => {
         const enableAskJanet = settings.enableAskJanet !== false;
 
         if (enableAskJanet && /^([a-zA-Z0-9_-]+\.)*google\.[a-z]+$/.test(window.location.hostname) && window.location.pathname === '/') {
             const backgrounds = ['images/Janet4.png', 'images/BadJanet.png'];
             const randomBackground = backgrounds[Math.floor(Math.random() * backgrounds.length)];
-            document.body.style.backgroundImage = `url('${chrome.runtime.getURL(randomBackground)}')`;
+            document.body.style.backgroundImage = `url('${ext.runtime.getURL(randomBackground)}')`;
             document.body.style.backgroundRepeat = 'no-repeat';
             document.body.style.backgroundPosition = 'right top';
             document.body.style.backgroundSize = 'auto 100%';
         
             replaceGoogleSearchButton();
         }
-    });
+    };
+    if (getSettings && typeof getSettings.then === 'function') {
+        getSettings.then(handleSettings);
+    } else {
+        ext.storage.sync.get(['enableAskJanet'], handleSettings);
+    }
 }
 
 function replaceGoogleSearchButton() {

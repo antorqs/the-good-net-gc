@@ -1,3 +1,5 @@
+// Cross-browser extension API
+const ext = typeof browser !== 'undefined' ? browser : chrome;
 // Default settings
 const DEFAULTS = {
   enableReplacements: true,
@@ -6,15 +8,21 @@ const DEFAULTS = {
 };
 
 function loadOptions() {
-  chrome.storage.sync.get(null, (settings) => {
+  const getSettings = ext.storage.sync.get(null);
+  const handleSettings = (settings) => {
     ['enableReplacements', 'enableAskJanet', 'enableJanetVoice'].forEach(option => {
       document.getElementById(option).checked = settings[option] !== false;
     });
-  });
+  };
+  if (getSettings && typeof getSettings.then === 'function') {
+    getSettings.then(handleSettings);
+  } else {
+    ext.storage.sync.get(null, handleSettings);
+  }
 }
 
 function saveOptions() {
-  chrome.storage.sync.set({
+  ext.storage.sync.set({
     enableReplacements: document.getElementById('enableReplacements').checked,
     enableAskJanet: document.getElementById('enableAskJanet').checked,
     enableJanetVoice: document.getElementById('enableJanetVoice').checked
@@ -75,27 +83,27 @@ function showCustomDialog(onConfirm, onCancel) {
 function addConfirmationDialogToOptions() {
     const options = ['enableAskJanet', 'enableJanetVoice'];
 
-    options.forEach(option => {
-        const checkbox = document.getElementById(option);
-        if (checkbox) {
-            checkbox.addEventListener('click', (event) => {
-                if (!checkbox.checked) { // Show dialog only when deactivating
-                    event.preventDefault();
-                    showCustomDialog(
-                        () => { 
-                            checkbox.checked = false; 
-                            saveOptions();
-                        },
-                        () => { 
-                            checkbox.checked = true; 
-                        }
-                    );
-                } else {
-                    saveOptions();
-                }
-            });
+  options.forEach(option => {
+    const checkbox = document.getElementById(option);
+    if (checkbox) {
+      checkbox.addEventListener('click', (event) => {
+        if (!checkbox.checked) { // Show dialog only when deactivating
+          event.preventDefault();
+          showCustomDialog(
+            () => { 
+              checkbox.checked = false; 
+              saveOptions();
+            },
+            () => { 
+              checkbox.checked = true; 
+            }
+          );
+        } else {
+          saveOptions();
         }
-    });
+      });
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -192,7 +200,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const query = input.value.trim();
     if (query) {
       const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-      chrome.tabs.create({ url });
+      if (ext.tabs && ext.tabs.create) {
+        const createTab = ext.tabs.create({ url });
+        if (createTab && typeof createTab.then === 'function') {
+          createTab.then(() => {});
+        }
+      }
     }
   };
 
