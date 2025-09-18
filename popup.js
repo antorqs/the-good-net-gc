@@ -21,37 +21,55 @@ function saveOptions() {
   });
 }
 
-function showCustomDialog(message, onConfirm, onCancel) {
-    const dialog = document.getElementById('custom-confirmation-dialog');
-    const backdrop = document.getElementById('dialog-backdrop');
-    const messageElement = document.getElementById('dialog-message');
-    const confirmButton = dialog.querySelector('.confirm');
-    const cancelButton = dialog.querySelector('.cancel');
+function showCustomDialog(onConfirm, onCancel) {
+  const dialog = document.getElementById('custom-confirmation-dialog');
+  const backdrop = document.getElementById('dialog-backdrop');
+  const messageElement = document.getElementById('dialog-message');
+  const confirmButton = dialog.querySelector('.confirm');
+  const cancelButton = dialog.querySelector('.cancel');
 
-    messageElement.textContent = message;
+  // Janet-style dramatic messages
+  const janetDrama = [
+    "No, no, no. Please, wait, wait, wait, wait. I have kids. I have three beautiful children... Tyler, Emma, and little, tiny baby Phillip. Look at Tyler. Tyler has asthma, but he is battling it like a champ. Look at him. No, look at them. Look at them! Look at them!",
+    "No, no, no! please! Please, please, please don't hurt me. I don't want to die! Please, please...",
+    "No, no, no, no, please, please, please! Please don't kill me. I have so much to live for.",
+    "If I'm gone, who will take care of my birds?",
+    "No, no, no, no, no! I... I'm pregnant. And it's your baby.",
+    "I have tickets to Hamilton next week, and there’s a rumor that Daveed Diggs is coming back."
+  ];
+  // Pick random message
+  const randomMsg = janetDrama[Math.floor(Math.random() * janetDrama.length)];
 
-    const closeDialog = () => {
-        dialog.style.display = 'none';
-        backdrop.style.display = 'none';
-    };
+  // Create Janet chat bubble
+  messageElement.innerHTML = `
+    <div class="janet-phrase" style="justify-content:center;">
+    <img src="images/goodjanet_avatar.png" alt="Good Janet" style="width:40px;height:40px;border-radius:50%;margin-right:10px;">
+    <div class="text-bubble" style="background-color:#f1f1f1;border:1px solid #ccc;border-radius:10px;padding:10px;font-size:0.9em;color:#333;max-width:80%;">${randomMsg}</div>
+    </div>
+  `;
 
-    confirmButton.onclick = () => {
-        closeDialog();
-        onConfirm();
-    };
+  const closeDialog = () => {
+    dialog.style.display = 'none';
+    backdrop.style.display = 'none';
+  };
 
-    cancelButton.onclick = () => {
-        closeDialog();
-        if (onCancel) onCancel();
-    };
+  confirmButton.onclick = () => {
+    closeDialog();
+    onConfirm();
+  };
 
-    backdrop.onclick = () => {
-        closeDialog();
-        if (onCancel) onCancel();
-    };
+  cancelButton.onclick = () => {
+    closeDialog();
+    if (onCancel) onCancel();
+  };
 
-    dialog.style.display = 'block';
-    backdrop.style.display = 'block';
+  backdrop.onclick = () => {
+    closeDialog();
+    if (onCancel) onCancel();
+  };
+
+  dialog.style.display = 'block';
+  backdrop.style.display = 'block';
 }
 
 function addConfirmationDialogToOptions() {
@@ -64,7 +82,6 @@ function addConfirmationDialogToOptions() {
                 if (!checkbox.checked) { // Show dialog only when deactivating
                     event.preventDefault();
                     showCustomDialog(
-                        `Are you sure you want to deactivate the setting for ${option}?`,
                         () => { 
                             checkbox.checked = false; 
                             saveOptions();
@@ -191,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const weatherReports = {
     good: [
       "🌞 Today’s forecast: 75°F, sunny, and a 100% chance of frozen yogurt.",
-      "🍤 Breaking news: A light shrimp shower scheduled for 3pm. Michael is thrilled.",
+      "🍤 Breaking news: A light shrimp shower scheduled for 3pm. Eleanor is thrilled.",
       "🌸 Good Place weather update: Eternal spring, mild breeze, zero pollen. Allergy-proof paradise.",
       "🍹 Today’s sky color: Margarita mix teal. Resident’s choice.",
       "✨ Tonight’s sunset: Extra sparkly, brought to you by Janet.",

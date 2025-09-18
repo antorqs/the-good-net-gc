@@ -11,6 +11,7 @@ Inspired by NBC's "The Good Place," this browser extension is here to make your 
 - **Janet's Voice**: Hear Janet greet you with her signature "Hi, there!" (No need to ask Alexa.)
 - **Good/Bad Janet Mode**: Sometimes you get Good Janet, sometimes Bad Janet. It's a surprise!
 - **Weather Reports**: Get daily weather updates, Good Place and Bad Place style. 
+- **Janet Deactivation**: Try to deactivate Janet...
 
 ## How to use
 
