@@ -1,0 +1,342 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #fffbe6; /* Soft yellow */
+  color: #1976d2; /* Good Place blue */
+  width: 450px;
+}
+
+.inverted-mode {
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(-50deg); /* Adds a red tint */
+}
+
+.bad-bg {
+  background-color: #000000 !important;
+}
+
+#weatherMarquee.bad-bg {
+  background-color: #211c1c !important;
+  color: #d60000 !important;
+}
+
+.popup {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(25, 118, 210, 0.10), 0 0 0 1px #e0e0e0;
+  padding: 24px 20px 20px 20px;
+  margin: 10px;
+  width: 125%; /* Increase width by 25% */
+  max-width: 430px;
+  box-sizing: border-box;
+}
+
+/* --- HEADER --- */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  background: #e3f2fd; /* Light blue */
+  padding: 8px;
+  border-radius: 6px;
+  color: #1976d2;
+  justify-content: center;
+  border: 2px solid #1976d2;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: bold;
+  color: #1976d2;
+}
+
+/* --- OPTIONS --- */
+.options {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.options span {
+  margin-left: 10px;
+  font-size: 18px;
+  color: #1976d2;
+}
+
+/* --- RESET BUTTON --- */
+.reset-btn {
+  background: #43a047; /* Green accent */
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(25, 118, 210, 0.08);
+  transition: background 0.2s;
+}
+
+.reset-btn:hover {
+  background: #388e3c;
+  color: #fffbe6;
+}
+
+/* --- DIVIDER --- */
+hr {
+  margin: 15px 0;
+  border: 0;
+  border-top: 1px solid #1976d2;
+}
+
+/* --- SWITCH STYLE --- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  background-color: #bbdefb; /* lighter blue */
+  transition: .3s;
+  border-radius: 22px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #fffbe6; /* soft yellow */
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #319424;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+  left: -7px;
+}
+
+/* --- CTA SECTION --- */
+.cta {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1976d2;
+}
+
+.cta strong {
+  color: #43a047;
+}
+
+.cta a {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+
+.cookie-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 20px;
+  background: #ffdd00; /* Good Place yellow */
+  border-radius: 6px;
+  font-family: 'Cookie', Arial, sans-serif;
+  font-weight: bold;
+  font-size: 2rem;
+  color: #1976d2 !important;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(25,118,210,0.12);
+}
+
+.cookie-btn:hover {
+  background: #ffe066;
+}
+
+/* Collapsible sections */
+.collapsible > .content {
+  display: none;
+}
+
+.collapsible.open > .content {
+  display: block;
+}
+
+/* Section headers */
+.section h2 {
+  cursor: pointer;
+  margin: 0;
+  padding: 10px;
+  background-color: #f1f1f1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #49d636;
+}
+
+.section h2:hover {
+  background-color: #d6f7dd;
+}
+
+.section .content span {
+  color: #49d636;
+}
+
+/* Update header and text colors */
+#settings {
+  margin-top: 20px;
+}
+
+/* Update text size and color in the 'Want to help' section */
+#want-to-help .content p {
+  font-size: 1.3em; /* Larger text */
+  text-align: center; /* Center-align text */
+  color: #49d636; /* Keep green color */
+}
+
+#searchInput {
+  border-radius: 20px; /* Makes the search box completely rounded */
+  font-size: 1.2em; /* Increases the text size */
+  width: 70%; 
+  padding: 8px; 
+  border: 1px solid #ccc;
+}
+
+/* Janet's Phrase Styles */
+.janet-phrase {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.janet-phrase img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.janet-phrase .text-bubble {
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9em;
+  color: #333;
+  max-width: 80%;
+}
+
+.marquee {
+  width: 100%;              /* full width */
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+
+  font-size: 1.8em; 
+  color: #1976d2; 
+  background: #fffbe6; 
+  padding: 5px; 
+  border-radius: 5px; 
+  margin-bottom: 10px;
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;       /* start fully off-screen */
+  animation: marquee 12s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Add styles for the custom confirmation dialog */
+#custom-confirmation-dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 20px;
+  text-align: center;
+  width: 300px;
+}
+
+#custom-confirmation-dialog h3 {
+  margin: 0 0 10px;
+}
+
+#custom-confirmation-dialog button {
+  margin: 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#custom-confirmation-dialog .confirm {
+  height: 50px;
+  background-color: red;
+  color: white;
+  border: 4px solid black;
+  border-radius: 100px; /* Rounded button */
+}
+
+#custom-confirmation-dialog .cancel {
+  background-color: blue;
+  color: white;
+  border: none;
+  border-radius: 0; /* Square button */
+}
+
+/* Add a backdrop for the dialog */
+#dialog-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}

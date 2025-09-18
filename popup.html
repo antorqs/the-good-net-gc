@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Good Net</title>
+  <link href="https://fonts.googleapis.com/css?family=Cookie&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css"> 
+</head>
+<body>
+  <div class="popup container">
+    <div id="weatherMarquee" class="marquee container">
+      <span id="weatherMarqueeText">
+      <!-- Weather forecast text will be dynamically inserted here -->
+      </span>
+    </div>
+    <img class="invertable" src="images/everythingisfine.png" alt="Everything is fine" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    <!-- Section 1: Ask Janet -->
+    <div class="section invertable" id="ask-janet">
+      <div id="searchContainer" style="text-align: center; margin-top: 10px;">
+        <input id="searchInput" name="q" type="text" placeholder="Ask Janet" >
+        <button id="searchButton" style="padding: 8px; border: none; background-color: #6F6ACF; color: white; border-radius: 4px; cursor: pointer;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 1em; height: 1em; fill: currentColor;">
+      <path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
+    </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section 2: Settings -->
+    <div class="section invertable collapsible" id="settings">
+      <h2>Settings</h2>
+      <div class="content">
+        <div class="options">
+          <label class="switch">
+            <input type="checkbox" id="enableReplacements" checked>
+            <span class="slider"></span>
+          </label>
+          <span>Enable Bad Words Replacement</span>
+        </div>
+
+        <div class="options">
+          <label class="switch">
+            <input type="checkbox" id="enableAskJanet" checked>
+            <span class="slider"></span>
+          </label>
+          <span>Enable Ask Janet as Google</span>
+        </div>
+
+        <div class="options">
+          <label class="switch">
+            <input type="checkbox" id="enableJanetVoice" checked>
+            <span class="slider"></span>
+          </label>
+          <span>Enable Janet's Voice</span>
+        </div>
+
+        <button id="resetBtn" class="reset-btn">Reset to Default Settings</button>
+      </div>
+    </div>
+
+    <!-- Section 3: Want to help? -->
+    <div class="section invertable collapsible" id="want-to-help">
+      <h2>Want to be a Good Place Resident?</h2>
+      <div class="content">
+        <p>Earn <strong>50 Good Place points</strong>  
+          By <a href="https://chromewebstore.google.com/detail/better-teams/onfojkdcabddnkojnmkfnjocaocbhfbi/reviews" target="_blank">leaving a review</a>.<br> It only takes a minute and really helps me!</p>
+
+        <p>You can also earn <strong>1000 Good Place points</strong> if you<br>
+          <a href="https://www.buymeacoffee.com/anto.dev" target="_blank" class="cookie-btn">
+            🍦 Buy me a froyo!
+          </a><br><br>
+          I'll be as happy as Eleanor with unlimited 🍤!
+        </p>
+        <div style="text-align:center; font-size:0.7em; color:#888; margin-top:18px;">
+          <em>Good Place points are purely fictional and have no monetary or real-world value. This is just for fun and is not an actual incentive.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add a custom confirmation dialog to the popup -->
+  <div id="dialog-backdrop"></div>
+  <div id="custom-confirmation-dialog">
+    <h3>Are you sure?</h3>
+    <p id="dialog-message"></p>
+    <button class="confirm">Yes</button>
+    <button class="cancel">No</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
